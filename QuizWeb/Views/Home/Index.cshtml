@@ -1,0 +1,23 @@
+﻿@model List<QuizWeb.Controllers.HomeController.Pregunta>
+
+<h1>🎮 Quiz Cultura General</h1>
+
+@if (Model != null && Model.Count > 0)
+{
+    var p = Model[0];
+
+    <h2>@p.pregunta</h2>
+
+    <form method="post" action="/Home/Responder">
+        <input type="hidden" name="pregunta_id" value="@p.id" />
+        <input type="hidden" name="username" value="jared" />
+
+        @foreach (var opcion in p.opciones)
+        {
+            <button type="submit" name="respuesta" value="@opcion" style="width:200px;height:40px;margin:5px;">
+                @opcion
+            </button>
+            <br />
+        }
+    </form>
+}
